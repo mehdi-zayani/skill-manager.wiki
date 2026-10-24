@@ -1,54 +1,132 @@
-<html><head></head><body><h1><span>Skill Manager Wiki</span></h1><p><span>Welcome to the technical documentation for </span><strong><span>Skill Manager</span></strong><span>, a full-stack application for managing a catalog of IT skills.</span></p><p><span>The project combines a REST API built with Java and Spring Boot, an Angular web interface, and PostgreSQL for persistent storage.</span></p><h2><span>Project Overview</span></h2><p><span>Skill Manager allows users to manage IT skills through a web interface and a REST API. Skills can be organized by category, searched, filtered, sorted, and paginated. The application also provides autocomplete suggestions to help users discover existing skills.</span></p><h2><span>Technology Stack</span></h2>
-Component | Technologies
--- | --
-Backend | Java 25, Spring Boot, Spring Data JPA, Hibernate
-Database | PostgreSQL, Flyway
-Frontend | Angular, TypeScript, SCSS
-Validation | Jakarta Validation
-Build tools | Maven, npm
-Local environment | Docker Compose
+# Skill Manager
 
-<h2><span>Documentation</span></h2><p><span>Use the following pages to explore the implementation and development workflow.</span></p><ul><li><p><strong><span>Architecture</span></strong><span> — Application structure, component responsibilities, and communication flow.</span></p></li><li><p><strong><span>API Reference</span></strong><span> — REST endpoints, request parameters, validation rules, and response examples.</span></p></li><li><p><strong><span>Database &amp; Migrations</span></strong><span> — Data model, database schema, and Flyway migration workflow.</span></p></li><li><p><strong><span>Configuration &amp; Security</span></strong><span> — Environment variables, local configuration, and security best practices.</span></p></li><li><p><strong><span>Testing &amp; Troubleshooting</span></strong><span> — Automated tests, build verification, and common development issues.</span></p></li></ul><p><em><span>Some sections may be added progressively as the documentation is completed.</span></em></p><h2><span>Getting Started</span></h2><p><span>To clone the repository, configure the local environment, start PostgreSQL, and run the backend and frontend, follow the instructions in the project README files:</span></p><ul><li><p><a href="https://github.com/mehdi-zayani/skill-manager"><span>Main README</span></a></p></li><li><p><a href="https://github.com/mehdi-zayani/skill-manager/tree/develop/backend/skill-service"><span>Backend README</span></a></p></li><li><p><a href="https://github.com/mehdi-zayani/skill-manager/tree/develop/frontend/web-app"><span>Frontend README</span></a></p></li></ul><h2><span>Project Scope</span></h2><p><span>Skill Manager is a portfolio project demonstrating full-stack development with Java, Spring Boot, Angular, and PostgreSQL. This Wiki documents its architecture, API behavior, data persistence, and development practices.</span></p></body></html># Skill Manager Wiki
+**Technical Documentation · Full-Stack Application**
 
-Welcome to the technical documentation for **Skill Manager**, a full-stack application for managing a catalog of IT skills.
+Skill Manager is a full-stack application for managing a catalog of IT skills. It provides a REST API and a web interface for creating, browsing, searching, and organizing skills by category.
 
-The project combines a REST API built with Java and Spring Boot, an Angular web interface, and PostgreSQL for persistent storage.
+The project demonstrates a modern Java and Angular development stack, with PostgreSQL for data persistence and Flyway for database schema migrations.
 
-## Project Overview
+---
 
-Skill Manager allows users to manage IT skills through a web interface and a REST API. Skills can be organized by category, searched, filtered, sorted, and paginated. The application also provides autocomplete suggestions to help users discover existing skills.
+## Overview
 
-## Technology Stack
+### Key Features
 
-| Component | Technologies |
-|---|---|
-| Backend | Java 25, Spring Boot, Spring Data JPA, Hibernate |
-| Database | PostgreSQL, Flyway |
-| Frontend | Angular, TypeScript, SCSS |
-| Validation | Jakarta Validation |
-| Build tools | Maven, npm |
-| Local environment | Docker Compose |
+- **Skill management** — Create, retrieve, update, and delete skills.
+- **Categorization** — Organize skills into predefined categories.
+- **Search and filtering** — Find skills using search criteria and category filters.
+- **Sorting and pagination** — Navigate and organize skill collections through the REST API.
+- **Autocomplete** — Retrieve suggestions while entering a skill name.
+- **Data validation** — Apply validation rules and handle errors through the API.
+
+### Technology Stack
+
+**Backend**
+- Java 25
+- Spring Boot
+- Spring Web
+- Spring Data JPA and Hibernate
+- Jakarta Validation
+- Maven
+
+**Database**
+- PostgreSQL
+- Flyway
+
+**Frontend**
+- Angular
+- TypeScript
+- SCSS
+- npm
+
+**Development Environment**
+- Docker Compose
+- Git and GitHub
+
+---
+
+## Application Architecture
+
+Skill Manager separates the user interface, application logic, and data persistence into distinct components.
+
+```text
+┌──────────────────────────────┐
+│        Angular Web App       │
+│       TypeScript / SCSS      │
+└──────────────┬───────────────┘
+               │ HTTP / REST
+               ▼
+┌──────────────────────────────┐
+│       Spring Boot API        │
+│        Java / Spring         │
+└──────────────┬───────────────┘
+               │ JPA / Hibernate
+               ▼
+┌──────────────────────────────┐
+│          PostgreSQL          │
+│       Persistent Storage     │
+└──────────────────────────────┘
+```
+
+Flyway manages database schema changes through versioned migrations.
+
+During local development, the Angular development server uses a proxy to forward API requests to the Spring Boot backend.
+
+---
 
 ## Documentation
 
-Use the following pages to explore the implementation and development workflow.
+Use the following sections to explore the project in more detail.
 
-- **Architecture** — Application structure, component responsibilities, and communication flow.
-- **API Reference** — REST endpoints, request parameters, validation rules, and response examples.
-- **Database & Migrations** — Data model, database schema, and Flyway migration workflow.
-- **Configuration & Security** — Environment variables, local configuration, and security best practices.
-- **Testing & Troubleshooting** — Automated tests, build verification, and common development issues.
+- **[Architecture](Architecture)** — Application components, responsibilities, and communication flow.
+- **[API Reference](API-Reference)** — REST endpoints, request parameters, validation rules, and response formats.
+- **[Database & Migrations](Database-and-Migrations)** — Data persistence, schema management, and Flyway migrations.
+- **[Configuration & Security](Configuration-and-Security)** — Environment configuration and secret-management practices.
+- **[Testing & Troubleshooting](Testing-and-Troubleshooting)** — Test execution, build verification, and common development issues.
 
-*Some sections may be added progressively as the documentation is completed.*
+*These pages can be completed progressively as the project documentation evolves.*
+
+---
 
 ## Getting Started
 
-To clone the repository, configure the local environment, start PostgreSQL, and run the backend and frontend, follow the instructions in the project README files:
+Before running the application, make sure the required development tools are installed.
 
-- [[Main README](https://github.com/mehdi-zayani/skill-manager)](https://github.com/mehdi-zayani/skill-manager)
+**Prerequisites**
+- Java Development Kit (JDK)
+- Maven
+- Node.js and npm
+- Docker and Docker Compose
+
+Follow the component-specific instructions to configure and run the application.
+
+- [[Main Project README](https://github.com/mehdi-zayani/skill-manager)](https://github.com/mehdi-zayani/skill-manager)
 - [[Backend README](https://github.com/mehdi-zayani/skill-manager/tree/develop/backend/skill-service)](https://github.com/mehdi-zayani/skill-manager/tree/develop/backend/skill-service)
 - [[Frontend README](https://github.com/mehdi-zayani/skill-manager/tree/develop/frontend/web-app)](https://github.com/mehdi-zayani/skill-manager/tree/develop/frontend/web-app)
 
+The README files provide the practical setup instructions. This Wiki focuses on the architecture, implementation details, and development workflow.
+
+---
+
 ## Project Scope
 
-Skill Manager is a portfolio project demonstrating full-stack development with Java, Spring Boot, Angular, and PostgreSQL. This Wiki documents its architecture, API behavior, data persistence, and development practices.
+Skill Manager is a portfolio project focused on demonstrating full-stack software engineering practices, including:
+
+- REST API design and implementation.
+- Separation of frontend and backend responsibilities.
+- Relational database persistence and schema versioning.
+- Input validation and error handling.
+- Search, filtering, sorting, and pagination.
+- Maintainable project structure and technical documentation.
+
+The project is intended to evolve incrementally, with an emphasis on clarity, maintainability, and practical engineering decisions.
+
+---
+
+## Project Links
+
+- **Source Code:** [[GitHub Repository](https://github.com/mehdi-zayani/skill-manager)](https://github.com/mehdi-zayani/skill-manager)
+- **Backend:** [[Spring Boot Service](https://github.com/mehdi-zayani/skill-manager/tree/develop/backend/skill-service)](https://github.com/mehdi-zayani/skill-manager/tree/develop/backend/skill-service)
+- **Frontend:** [[Angular Application](https://github.com/mehdi-zayani/skill-manager/tree/develop/frontend/web-app)](https://github.com/mehdi-zayani/skill-manager/tree/develop/frontend/web-app)
+
+**Documentation status:** Work in progress.
