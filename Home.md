@@ -126,7 +126,6 @@ The project is intended to evolve incrementally, with an emphasis on clarity, ma
 ## Project Links
 
 - **Source Code:** [[GitHub Repository](https://github.com/mehdi-zayani/skill-manager)](https://github.com/mehdi-zayani/skill-manager)
-- **Backend:** [[Spring Boot Service](https://github.com/mehdi-zayani/skill-manager/tree/develop/backend/skill-service)](https://github.com/mehdi-zayani/skill-manager/tree/develop/backend/skill-service)
-- **Frontend:** [[Angular Application](https://github.com/mehdi-zayani/skill-manager/tree/develop/frontend/web-app)](https://github.com/mehdi-zayani/skill-manager/tree/develop/frontend/web-app)
+- **Backend:** [[Spring Boot Service](https://github.com/mehdi-zayani/skill-manager/tree/main/backend/skill-service)](https://github.com/mehdi-zayani/skill-manager/tree/main/backend/skill-service)
+- **Frontend:** [[Angular Application](https://github.com/mehdi-zayani/skill-manager/tree/main/frontend/web-app)](https://github.com/mehdi-zayani/skill-manager/tree/main/frontend/web-app)
 
-**Documentation status:** Work in progress.
